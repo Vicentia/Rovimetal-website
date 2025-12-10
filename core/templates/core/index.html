@@ -1,0 +1,44 @@
+{% extends "core/base.html" %}
+
+{% block hero_title %}Acasă{% endblock %}
+
+{% block content %}
+
+<section id="acasa" class="page active">
+
+    <div class="page-header">
+        <h2>Bine ați venit la Rovimetal</h2>
+        <p>
+            Descriere 
+        </p>
+    </div>
+
+    <div class="link-columns">
+        <div>
+            <a href="{% url 'productie' %}">Produse și servicii</a>
+            <a href="{% url 'dotari' %}">Capabilități tehnice</a>
+            <a href="#">Proiecte realizate</a>
+        </div>
+        <div>
+            <a href="#">Despre companie</a>
+            <a href="#">Certificări și standarde</a>
+            <a href="{% url 'contact' %}">Contact și oferte</a>
+        </div>
+    </div>
+
+    <br><br>
+
+    <h3 style="margin-bottom: 6px;">De ce să alegi Rovimetal?</h3>
+    <p style="max-width: 700px; color: #555; line-height: 1.6;">
+        Descriere 
+    </p>
+
+    <ul style="margin-top: 12px; margin-left: 20px; line-height: 1.6; color:#444;">
+        <li>Puncte forte </li>
+    </ul>
+
+    <br><br>
+
+</section>
+
+{% endblock %}

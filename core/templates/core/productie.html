@@ -1,0 +1,52 @@
+{% extends "core/base.html" %}
+
+{% block hero_title %}Producție{% endblock %}
+
+{% block content %}
+
+<section id="productie" class="page active">
+
+    <div class="page-header">
+        <h2>Producție</h2>
+        <p>
+            În cadrul secției de producție Rovimetal realizăm o gamă variată de
+            produse metalice și confecții personalizate. Mai jos sunt afișate
+            produsele introduse de administrator.
+        </p>
+    </div>
+
+    <div class="product-grid-wrapper">
+    <div class="product-grid">
+        {% for p in products %}
+            <article class="product-card {% if is_admin %}admin-card{% else %}user-card{% endif %}">
+                {% if p.image %}
+                    <img src="{{ p.image.url }}" alt="{{ p.name }}">
+                {% endif %}
+                <div class="product-body">
+                    <h3 class="product-name">{{ p.name }}</h3>
+                    <p class="product-price">{{ p.price }} RON</p>
+                    <p class="product-description">{{ p.description }}</p>
+                </div>
+                {% if is_admin %}
+                    <div class="product-actions">
+                        <a href="{% url 'edit_product' p.pk %}" class="btn-primary">Editează</a>
+                        <a href="{% url 'delete_product' p.pk %}" class="btn-primary" style="background:#b80000;">Șterge</a>
+                    </div>
+                {% endif %}
+            </article>
+        {% empty %}
+            <p>Momentan nu există produse publicate.</p>
+        {% endfor %}
+    </div>
+    </div>
+
+    {% if is_admin %}
+        <div style="margin-top: 30px;">
+            <a href="{% url 'add_product' %}" class="btn-primary">Adaugă produs nou</a>
+            
+        </div>
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "core/base.html" %}
+
+{% block hero_title %}Contact{% endblock %}
+
+{% block content %}
+
+<section id="contact" class="page active">
+    <div class="page-header">
+        <h2>Contact</h2>
+        <p>
+            Pentru oferte personalizate sau informații suplimentare, ne puteți
+            contacta folosind formularul de mai jos sau datele de contact.
+        </p>
+    </div>
+
+    <div class="contact-grid">
+        <form class="contact-form" action="{% url 'contact' %}" method="post">
+            {% csrf_token %}
+            <label for="nume">Nume</label>
+            <input type="text" id="nume" name="nume" required>
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="mesaj">Mesaj</label>
+            <textarea id="mesaj" name="mesaj" required></textarea>
+
+            <button type="submit" class="btn-primary">Trimite</button>
+        </form>
+
+        <div class="contact-details">
+            <p><strong>Rovimetal</strong></p>
+            <p>Str. Exemplu nr. 1, România</p>
+            <p>Tel: +40 000 000 000</p>
+            <p>E-mail: office@rovimetal.ro</p>
+            <p>Program: Luni–Vineri, 08:00–16:00</p>
+        </div>
+    </div>
+</section>
+
+{% if sent %}
+<p style="color:green; margin-top:10px;">
+    Mesajul a fost trimis cu succes! Vă mulțumim!
+</p>
+{% endif %}
+
+{% endblock %}
+

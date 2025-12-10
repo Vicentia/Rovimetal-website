@@ -1,0 +1,21 @@
+{% extends "core/base.html" %}
+
+{% block hero_title %}Șterge produs{% endblock %}
+
+{% block content %}
+<section class="page active">
+    <div class="page-header">
+        <h2>Șterge produs</h2>
+        <p>
+            Vrei sa stergi produsul? 
+            <strong>{{ product.name }}</strong>? Acțiunea nu poate fi anulată.
+        </p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn-primary" style="background:#b80000;">Da, șterge</button>
+        <a href="{% url 'productie' %}" style="margin-left:15px;">Anulează</a>
+    </form>
+</section>
+{% endblock %}

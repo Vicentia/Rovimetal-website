@@ -1,0 +1,22 @@
+{% extends "core/base.html" %}
+
+{% block hero_title %}Autentificare{% endblock %}
+
+{% block content %}
+<h2>Autentificare</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="login-buttons">
+        <a href="{% url 'password_reset' %}" class="same-btn">
+            Am uitat parola
+        </a>
+        <button type="submit" class="same-btn">
+            Login
+        </button>
+    </div>
+
+</form>
+
+{% endblock %}

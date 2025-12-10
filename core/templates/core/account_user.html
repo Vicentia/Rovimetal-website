@@ -1,0 +1,27 @@
+{% extends "core/base.html" %}
+{% block hero_title %}Contul tău{% endblock %}
+
+{% block content %}
+<h2>Contul tău</h2>
+
+<form method="post" style="max-width:400px;">
+    {% csrf_token %}
+
+    <label>Nume utilizator:</label>
+    <input type="text" name="username" value="{{ request.user.username }}" disabled style="width:100%; margin-bottom:10px;">
+
+    <label>Prenume afișat:</label>
+    <input type="text" name="name" value="{{ request.user.first_name }}" style="width:100%; margin-bottom:10px;">
+
+    <label>Nume afișat:</label>
+    <input type="text" name="last_name" value="{{ request.user.last_name }}" style="width:100%; margin-bottom:10px;">
+
+    <label>Email:</label>
+    <input type="email" name="email" value="{{ request.user.email }}" style="width:100%; margin-bottom:10px;">
+
+
+    <button type="submit" class="btn-primary">Salvează modificările</button>
+</form>
+
+
+{% endblock %}

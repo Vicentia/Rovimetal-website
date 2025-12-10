@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}
+
+{% block hero_title %}Modifică produs{% endblock %}
+
+{% block content %}
+<section class="page active">
+    <div class="page-header">
+        <h2>Modifică produs</h2>
+        <p>Editează informațiile pentru produsul <strong>{{ product.name }}</strong>.</p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-primary">Salvează modificările</button>
+    </form>
+</section>
+{% endblock %}
